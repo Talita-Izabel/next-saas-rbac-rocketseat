@@ -15,7 +15,9 @@ import { organizationSubject } from './subjects/organization';
 import { projectSubject } from './subjects/project';
 import { userSubject } from './subjects/user';
 
-//type AppAbilities = UserSubject | ProjectSubject | ['manage', 'all'] // Adicione outros recursos conforme necessário
+export * from './models/organization.js';
+export * from './models/project.js';
+export * from './models/user.js';
 
 export const appAbilitiesSchema = z.union([
   projectSubject,

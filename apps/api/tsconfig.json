@@ -2,6 +2,7 @@
     "extends": "@saas/tsconfig/node.json",
     "include": ["src/**/*"],
     "compilerOptions": {
-        "types": ["node"]
+        "types": ["node"],
+        "module": "NodeNext",
     }
 }

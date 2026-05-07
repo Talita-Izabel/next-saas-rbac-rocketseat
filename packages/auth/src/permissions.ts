@@ -7,14 +7,23 @@ import type { Role } from "./roles"
 type PermissionsByRole = (user: User, builder: AbilityBuilder<AppAbility>) => void
 
 export const permissions: Record<Role, PermissionsByRole> = {
-    ADMIN(_, { can }) {
+    ADMIN(user, { can, cannot }) {
         can('manage', 'all') // Administradores podem gerenciar tudo
+
+        /* As permissões de negação para certa ação, elas não podem ter condicionais 
+        , ou seja, tem que negar por completo e DEPOIS liberar aos poucos com condicionais
+        */
+        cannot(['transfer_ownership', 'update'], 'Organization') // Administradores não podem transferir a propriedade da organização
+        can(['transfer_ownership', 'update'], 'Organization', { ownerId: { $eq: user.id } }) // Administradores podem transferir a propriedade da organização se forem os proprietários atuais
     },
+
     MEMBER(user, { can }) {
-        //can('invite', 'User') // Membros podem convidar outros usuários
-        //can('manage', 'Project') // Membros podem criar projetos
-        can(['create', 'get'], 'Project') // Membros podem criar e ler projetos
-        can(['update', 'delete'], 'Project', { ownerId: { $eq: user.id }}) // Membros podem atualizar e deletar projetos que possuem
+        can('get', 'User') // Membros podem visualizar outros usuários
+        can(['create', 'get'], 'Project') // Membros podem criar e visualizar projetos
+        can(['update', 'delete'], 'Project', { ownerId: { $eq: user.id } }) // Membros podem atualizar e deletar projetos que eles próprios criaram
     },
-    BILLING() {}
+
+    BILLING(_, { can }) {
+        can('manage', 'Billing') // Usuários com papel de billing podem gerenciar informações de cobrança
+    }
 }
