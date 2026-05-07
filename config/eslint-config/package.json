@@ -1,0 +1,19 @@
+{
+  "name": "@saas/eslint-config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "main": "library.js",
+  "exports": {
+    "./library": "./library.js",
+    "./next-js": "./next.js",
+    "./node": "./node.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "typescript-eslint": "^8",
+    "eslint-plugin-simple-import-sort": "^12",
+    "@saas/prettier": "workspace:*"
+  },
+  "prettier": "@saas/prettier"
+}

@@ -1,0 +1,14 @@
+{
+    "name": "@saas/auth",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "src/index.ts",
+    "types": "src/index.ts",
+    "devDependencies": {
+        "@saas/prettier": "workspace:*",
+        "@saas/tsconfig": "workspace:*",
+        "@saas/eslint-config": "workspace:*"
+    },
+    "prettier": "@saas/prettier"
+}
