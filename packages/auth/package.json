@@ -6,9 +6,12 @@
     "main": "src/index.ts",
     "types": "src/index.ts",
     "devDependencies": {
+        "@saas/eslint-config": "workspace:*",
         "@saas/prettier": "workspace:*",
-        "@saas/tsconfig": "workspace:*",
-        "@saas/eslint-config": "workspace:*"
+        "@saas/tsconfig": "workspace:*"
     },
-    "prettier": "@saas/prettier"
+    "prettier": "@saas/prettier",
+    "dependencies": {
+        "@casl/ability": "^6.8.1"
+    }
 }
