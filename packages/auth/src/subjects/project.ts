@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { projectSchema } from "../models/project"
+
 export const projectSubject = z.tuple([
     // z.union([
     //     z.enum(['create', 'delete', 'manage']), // todas as ações possíveis para o recurso "Project"
@@ -11,7 +13,7 @@ export const projectSubject = z.tuple([
         z.literal('update'),
         z.literal('delete'),
     ]),
-    z.literal('Project') // o recurso "Project" em si
+    z.union([z.literal('Project'), projectSchema]) // o recurso "Project" ou um objeto do tipo "Project"
 ])
 
 export type ProjectSubject = z.infer<typeof projectSubject>

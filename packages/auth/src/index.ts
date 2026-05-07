@@ -17,7 +17,7 @@ import { userSubject } from './subjects/user';
 
 //type AppAbilities = UserSubject | ProjectSubject | ['manage', 'all'] // Adicione outros recursos conforme necessário
 
-const appAbilitiesSchema = z.union([
+export const appAbilitiesSchema = z.union([
   projectSubject,
   userSubject,
   organizationSubject,
@@ -41,12 +41,11 @@ export function defineAbilityFor(user: User) {
 
   permissions[user.role](user, builder)
 
-  const ability = builder.build()
+  const ability = builder.build({
+    detectSubjectType(subject) {
+      return subject.__typename
+    }
+  })
 
   return ability
-
-  // can('invite', 'User'); // Usuário pode convidar outros usuários
-  // cannot('delete', 'User'); // Usuário não pode deletar outros usuários
-
-  // export const ability = build()
 }
