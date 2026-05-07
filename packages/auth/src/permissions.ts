@@ -12,7 +12,9 @@ export const permissions: Record<Role, PermissionsByRole> = {
     },
     MEMBER(_, { can }) {
         //can('invite', 'User') // Membros podem convidar outros usuários
-        can('manage', 'Project') // Membros podem criar projetos
+        //can('manage', 'Project') // Membros podem criar projetos
+        can(['create', 'get'], 'Project') // Membros podem criar e ler projetos
+        can(['update', 'delete'], 'Project')
     },
     BILLING() {}
 }
