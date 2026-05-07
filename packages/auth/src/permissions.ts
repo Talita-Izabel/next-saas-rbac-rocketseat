@@ -1,4 +1,4 @@
-import type { AbilityBuilder } from "@casl/ability"
+import { AbilityBuilder } from "@casl/ability"
 
 import type { AppAbility } from "."
 import type { User } from "./models/user"
@@ -13,5 +13,6 @@ export const permissions: Record<Roles, PermissionsByRole> = {
     },
     MEMBER(_, { can }) {
         can('invite', 'User') // Membros podem convidar outros usuários
+        can('manage', 'Project') // Membros podem criar projetos
     },
 }
