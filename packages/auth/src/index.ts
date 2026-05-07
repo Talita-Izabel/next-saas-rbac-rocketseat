@@ -1,11 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {
-    AbilityBuilder,
-    type CreateAbility,
-    createMongoAbility,
-    type ForcedSubject,
-    type MongoAbility
+  AbilityBuilder,
+  type CreateAbility,
+  createMongoAbility,
+  type ForcedSubject,
+  type MongoAbility
 } from '@casl/ability';
+
+import type { User } from './models/user';
+import { permissions } from './permissions';
 
 const actions = ['manage', 'invite', 'delete'] as const;
 const subjects = ['User', 'all'] as const;
@@ -18,9 +21,21 @@ type AppAbilities = [
 export type AppAbility = MongoAbility<AppAbilities>;
 export const createAppAbility = createMongoAbility as CreateAbility<AppAbility>;
 
-const { build, can, cannot } = new AbilityBuilder(createAppAbility)
+export function defineAbilityFor(user: User) {
+  const builder = new AbilityBuilder(createAppAbility)
 
-can('invite', 'User'); // Usuário pode convidar outros usuários
-cannot('delete', 'User'); // Usuário não pode deletar outros usuários
+  if (typeof permissions[user.role] !== 'function') {
+    throw new Error(`No permissions defined for role: ${user.role}`)
+  }
 
-export const ability = build()
+  permissions[user.role](user, builder)
+
+  const ability = builder.build()
+
+  return ability
+
+  // can('invite', 'User'); // Usuário pode convidar outros usuários
+  // cannot('delete', 'User'); // Usuário não pode deletar outros usuários
+
+  // export const ability = build()
+}
