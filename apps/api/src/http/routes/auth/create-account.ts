@@ -26,6 +26,15 @@ export async function createAccount(app: FastifyInstance) {
             return reply.status(400).send({ message: "Email already in use" })
         }
 
+        const [, domain ] = email.split("@") // Pega o domínio do email (ex: "example.com")
+
+        const autoJoinOrganization = await prisma.organization.findFirst({
+            where: {
+                domain, // Verifica se existe uma organização com o domínio do email
+                shouldAttachusersByDomain: true,
+            }
+        })
+
         const passwordHash = await hash(password, 6)
 
         await prisma.user.create({
@@ -33,6 +42,11 @@ export async function createAccount(app: FastifyInstance) {
                 name,
                 email,
                 passwordHash,
+                member_on: autoJoinOrganization ? {
+                    create: {
+                        organizationId: autoJoinOrganization.id,
+                    }
+                } : undefined // Se existir uma organização para o domínio do email, o usuário será automaticamente adicionado a essa organização
             }
         })
 
