@@ -16,6 +16,7 @@
         "@saas/prettier": "workspace:*",
         "@saas/tsconfig": "workspace:*",
         "@types/node": "^25.6.0",
+        "prisma": "^7.8.0",
         "tsx": "^4.21.0"
     },
     "prettier": "@saas/prettier",

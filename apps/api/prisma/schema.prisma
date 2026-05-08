@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String?
+  email     String   @unique
+  passwordHash  String? @map("password_hash") // O nome da coluna no banco de dados será "password_hash", mas no código usaremos "passwordHash"
+  avatarUrl String? @map("avatar_url") // O nome da coluna no banco de dados será "avatar_url", mas no código usaremos "avatarUrl")
+  createdAt DateTime @default(now()) @map("created_at") // O nome da coluna no banco de dados será "created_at", mas no código usaremos "createdAt")
+  updatedAt DateTime @updatedAt @map("updated_at") // O nome da coluna no banco de dados será "updated_at", mas no código usaremos "updatedAt")
+
+  tokens Token[]
+  accounts Account[]
+  invites Invite[]
+  member_on Member[] // O usuário é membro de várias organizações, e cada associação é representada por um registro na tabela "members"
+  owns_organizations Organization[]
+  owns_projects Project[]
+
+  @@map("users")
+}
+
+enum TokenType {
+  PASSWORD_RECOVER
+}
+
+// Caso de mudança (reset) de senha
+model Token {
+  id        String   @id @default(uuid())
+  type      TokenType
+  createdAt DateTime @default(now()) @map("created_at") 
+
+  user User @relation(fields: [userId], references: [id])
+  userId String @map("user_id") 
+
+  @@map("tokens")
+}
+
+enum AccountProvider {
+  GITHUB
+}
+
+// Autenticação de terceiros (github, google, etc)
+model Account {
+  id        String   @id @default(uuid())
+  provider  AccountProvider
+  providerAccountId String @unique @map("provider_account_id")
+
+  user User @relation(fields: [userId], references: [id])
+  userId String @map("user_id") 
+
+  @@unique([provider, userId]) // Garante que um usuário não possa ter mais de uma conta com o mesmo provedor
+  @@map("accounts")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+  BILLING
+}
+
+model Invite {
+  id        String   @id @default(uuid())
+  email     String
+  role      Role
+  createdAt DateTime @default(now()) @map("created_at") 
+
+  author User? @relation(fields: [userId], references: [id])
+  userId String? @map("user_id")
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  organizationId String @map("organization_id")
+
+  @@unique([email, organizationId]) // Garante que um email não possa ser convidado mais de uma vez para a mesma organização
+  @@index([email]) // Índice para melhorar a performance de buscas por email
+  @@map("invites")
+}
+
+model Member {
+  id        String   @id @default(uuid())
+  role      Role @default(MEMBER)
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  organizationId String @map("organization_id")
+
+  user User @relation(fields: [userId], references: [id])
+  userId String @map("user_id")
+
+  @@unique([organizationId, userId]) // Garante que um usuário não possa ser membro da mesma organização mais de uma vez
+  @@map("members")
+}
+
+model Organization {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  domain    String?   @unique // O domínio é opcional, mas se fornecido, deve ser único
+  shouldAttachusersByDomain Boolean @default(false) @map("should_attach_users_by_domain") // Se for true, o sistema tentará associar automaticamente usuários com base no domínio do email
+  avatarUrl String? @map("avatar_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  owner User @relation(fields: [userId], references: [id])
+  userId String @map("user_id")
+
+  invites Invite[]
+  members Member[]
+  projects Project[]
+
+  @@map("organizations")
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  name      String
+  description String?
+  slug      String   @unique
+  avatarUrl String? @map("avatar_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  organizationId String @map("organization_id")
+
+  owner User @relation(fields: [userId], references: [id])
+  userId String @map("user_id")
+
+  @@map("projects")
+}
