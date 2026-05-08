@@ -7,6 +7,8 @@ import { prisma } from "../../lib/prisma";
 export async function createAccount(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post("/users", {
         schema: {
+            tags: ["auth"],
+            summary: "Create a new account",
             body: z.object({ // O que o cliente deve enviar para criar uma conta
                 name: z.string(),
                 email: z.email(),
