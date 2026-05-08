@@ -6,17 +6,22 @@
     },
     "dependencies": {
         "@fastify/cors": "^11.2.0",
+        "@prisma/adapter-pg": "^7.8.0",
         "@saas/auth": "workspace:*",
+        "bcryptjs": "^3.0.3",
         "fastify": "^5.8.5",
         "fastify-type-provider-zod": "^6.1.0",
+        "pg": "^8.20.0",
         "zod": "^4.4.3"
     },
     "devDependencies": {
+        "@prisma/client": "6",
         "@saas/eslint-config": "workspace:*",
         "@saas/prettier": "workspace:*",
         "@saas/tsconfig": "workspace:*",
+        "@types/bcryptjs": "^3.0.0",
         "@types/node": "^25.6.0",
-        "prisma": "^7.8.0",
+        "prisma": "6",
         "tsx": "^4.21.0"
     },
     "prettier": "@saas/prettier",
