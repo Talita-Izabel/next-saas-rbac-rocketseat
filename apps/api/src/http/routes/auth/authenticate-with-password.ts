@@ -9,10 +9,18 @@ export async function authenticateWithPassword(app: FastifyInstance) {
         schema: {
             tags: ["auth"],
             summary: "Authenticate with email and password",
-             body: z.object({
+            body: z.object({
                 email: z.email(),
                 password: z.string(),
-             })
+            }),
+            response: {
+                400: z.object({
+                    message: z.string(),
+                }),
+                201: z.object({
+                    token: z.string(),
+                }),
+            }
         }
     }, async (request, reply) => {
         const { email, password } = request.body
