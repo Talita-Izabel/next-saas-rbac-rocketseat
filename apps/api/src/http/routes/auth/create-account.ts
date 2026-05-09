@@ -3,6 +3,7 @@ import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma";
+import { BadRequestError } from "../_errors/bad-request-error";
 
 export async function createAccount(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post("/users", {
@@ -23,7 +24,7 @@ export async function createAccount(app: FastifyInstance) {
         })
 
         if (userWithSameEmail) {
-            return reply.status(400).send({ message: "Email already in use" })
+            throw new BadRequestError("Email already in use")
         }
 
         const [, domain ] = email.split("@") // Pega o domínio do email (ex: "example.com")
