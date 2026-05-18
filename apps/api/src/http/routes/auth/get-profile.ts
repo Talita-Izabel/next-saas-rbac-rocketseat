@@ -2,10 +2,11 @@ import { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma";
+import { auth } from "../../middlewares/auth";
 import { BadRequestError } from "../_errors/bad-request-error";
 
 export async function getProfile(app: FastifyInstance) {
-    app.withTypeProvider<ZodTypeProvider>().get("/profile", {
+    app.withTypeProvider<ZodTypeProvider>().register(auth).get("/profile", {
         schema: {
             tags: ["auth"],
             summary: "Get authenticated user's profile",
@@ -24,7 +25,7 @@ export async function getProfile(app: FastifyInstance) {
             }
         }
     }, async (request, reply) => {
-        const { sub } = await request.jwtVerify<{ sub: string }>() // Verifica o token JWT e extrai o ID do usuário (sub)
+        const userId = await request.getCurrentUserId()
 
         const user = await prisma.user.findUnique({
             select: {
@@ -33,7 +34,7 @@ export async function getProfile(app: FastifyInstance) {
                 email: true,
                 avatarUrl: true,
             },
-            where: { id: sub },
+            where: { id: userId },
         })
 
         if (!user) {
