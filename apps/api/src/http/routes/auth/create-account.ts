@@ -32,7 +32,7 @@ export async function createAccount(app: FastifyInstance) {
         const autoJoinOrganization = await prisma.organization.findFirst({
             where: {
                 domain, // Verifica se existe uma organização com o domínio do email
-                shouldAttachusersByDomain: true,
+                shouldAttachUsersByDomain: true,
             }
         })
 

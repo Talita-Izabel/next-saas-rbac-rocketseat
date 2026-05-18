@@ -102,7 +102,7 @@ model Organization {
   name      String
   slug      String   @unique
   domain    String?   @unique // O domínio é opcional, mas se fornecido, deve ser único
-  shouldAttachusersByDomain Boolean @default(false) @map("should_attach_users_by_domain") // Se for true, o sistema tentará associar automaticamente usuários com base no domínio do email
+  shouldAttachUsersByDomain Boolean @default(false) @map("should_attach_users_by_domain") // Se for true, o sistema tentará associar automaticamente usuários com base no domínio do email
   avatarUrl String? @map("avatar_url")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
