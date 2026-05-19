@@ -8,7 +8,7 @@ import { auth } from "../../middlewares/auth";
 import { UnauthorizedError } from "../_errors/unauthorized-error";
 
 export async function updateOrganization(app: FastifyInstance) {
-  app.withTypeProvider<ZodTypeProvider>().register(auth).post('/organizations/:slug', {
+  app.withTypeProvider<ZodTypeProvider>().register(auth).put('/organizations/:slug', {
     schema: {
         tags: ['organizations'],
         summary: 'Update organization details',

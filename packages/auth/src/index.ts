@@ -50,5 +50,9 @@ export function defineAbilityFor(user: User) {
     }
   })
 
+  // Adiciona os métodos `can` e `cannot` ao objeto `ability`
+  ability.can = ability.can.bind(ability)
+  ability.cannot = ability.cannot.bind(ability)
+
   return ability
 }
