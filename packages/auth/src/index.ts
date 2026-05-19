@@ -18,6 +18,7 @@ import { userSubject } from './subjects/user';
 export * from './models/organization.js';
 export * from './models/project.js';
 export * from './models/user.js';
+export * from './roles.js';
 
 export const appAbilitiesSchema = z.union([
   projectSubject,
