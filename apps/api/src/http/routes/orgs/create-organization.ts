@@ -6,7 +6,7 @@ import { prisma } from "../../lib/prisma";
 import { auth } from "../../middlewares/auth";
 
 export async function createOrganization(app: FastifyInstance) {
-  app.withTypeProvider<ZodTypeProvider>().register(auth).post('/organization', {
+  app.withTypeProvider<ZodTypeProvider>().register(auth).post('/organizations', {
     schema: {
         tags: ['organizations'],
         summary: 'Create a new organization',
