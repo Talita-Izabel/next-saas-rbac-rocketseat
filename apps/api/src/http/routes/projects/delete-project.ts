@@ -13,7 +13,7 @@ export async function deleteProject(app: FastifyInstance) {
     '/organizations/:slug/projects/:projectId', {
     schema: {
         tags: ['projects'],
-        summary: 'Create a new project',
+        summary: 'Delete project',
         security: [{ bearerAuth: [] }],
         params: z.object({
             slug: z.string(),
